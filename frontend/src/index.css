@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #0a1628;
+    color: #e2e8f0;
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a1628;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e2d4a;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2d4268;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-quantum-panel border border-quantum-border rounded-lg;
+  }
+
+  .btn {
+    @apply px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-150;
+  }
+
+  .btn-primary {
+    @apply btn bg-quantum-cyan text-quantum-bg hover:bg-cyan-300 hover:shadow-glow-cyan;
+  }
+
+  .btn-secondary {
+    @apply btn bg-quantum-border text-slate-200 hover:bg-slate-600;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-500;
+  }
+
+  .btn-ghost {
+    @apply btn text-slate-400 hover:text-white hover:bg-quantum-border;
+  }
+
+  .input-field {
+    @apply bg-quantum-bg border border-quantum-border rounded-md px-3 py-1.5 text-sm
+           focus:outline-none focus:border-quantum-cyan focus:ring-1 focus:ring-quantum-cyan/30;
+  }
+
+  .gate-block {
+    @apply flex items-center justify-center rounded font-mono font-bold cursor-pointer
+           transition-all duration-150 select-none border-2;
+  }
+
+  .gate-block-hover {
+    @apply hover:scale-105 hover:shadow-lg;
+  }
+
+  .qubit-line {
+    @apply h-0.5 bg-gradient-to-r from-slate-600 via-slate-500 to-slate-600;
+  }
+}
+
+@layer utilities {
+  .text-glow-cyan {
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  }
+
+  .text-glow-purple {
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(30, 45, 74, 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 45, 74, 0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-quantum-radial {
+    background: radial-gradient(ellipse at top, rgba(0, 212, 255, 0.05), transparent 60%),
+                radial-gradient(ellipse at bottom, rgba(139, 92, 246, 0.05), transparent 60%);
+  }
+}
